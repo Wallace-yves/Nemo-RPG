@@ -1,0 +1,82 @@
+.container {
+  border-bottom: 1px dotted #444;
+  padding: 6px 0;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header label {
+  margin-bottom: 0;
+  font-size: 0.8rem;
+  color: #ccc;
+  text-transform: none;
+}
+
+.addBtn {
+  width: 24px;
+  height: 24px;
+  background-color: #1a1a1a;
+  color: #d4af37;
+  border: 1px solid #444;
+  border-radius: 4px;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.addBtn:hover {
+  border-color: #d4af37;
+}
+
+.entry {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.specialty {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.75rem;
+  padding: 3px 6px;
+  background-color: #111;
+  border-color: #333;
+  color: #ccc;
+}
+
+.rankSelect {
+  background-color: #1a1a1a;
+  color: #d4af37;
+  border: 1px solid #444;
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-family: 'Georgia', serif;
+  font-weight: bold;
+  cursor: pointer;
+  width: 60px;
+  text-align: center;
+}
+
+.rankSelect:focus {
+  outline: none;
+  border-color: #d4af37;
+}
+
+.removeBtn {
+  background: transparent;
+  color: #888;
+  border: none;
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+.removeBtn:hover {
+  color: #ff4d4d;
+}

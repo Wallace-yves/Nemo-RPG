@@ -1,0 +1,183 @@
+.card {
+  background-color: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 4px;
+  padding: 10px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.nameInput {
+  background: transparent;
+  border: none;
+  color: #d4af37;
+  font-family: 'Cinzel', 'Georgia', serif;
+  font-weight: bold;
+  font-size: 0.95rem;
+  flex: 1;
+  min-width: 0;
+}
+.nameInput:focus {
+  outline: none;
+  border-bottom: 1px dashed #d4af37;
+}
+
+.removeBtn {
+  background: transparent;
+  border: none;
+  color: #ff6b6b;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.removeBtn:hover {
+  color: #ff0000;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.fieldLabel {
+  font-family: 'Cinzel', 'Georgia', serif;
+  font-size: 0.6rem;
+  color: #8b7355;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.fieldInput {
+  background: #111;
+  border: 1px solid #333;
+  color: #e0e0e0;
+  border-radius: 4px;
+  padding: 4px 6px;
+  font-size: 0.85rem;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+}
+.fieldInput:focus {
+  outline: none;
+  border-color: #555;
+}
+
+.leftAligned {
+  text-align: left;
+}
+
+
+.maneuvers {
+  border-top: 1px dashed #444;
+  margin-top: 10px;
+  padding-top: 8px;
+}
+
+.summary {
+  cursor: pointer;
+  user-select: none;
+  font-family: 'Cinzel', 'Georgia', serif;
+  font-size: 0.75rem;
+  color: #d4af37;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.summary:hover {
+  color: #fff;
+}
+
+.maneuverList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.maneuver {
+  background-color: #222;
+  border: 1px solid #333;
+  border-radius: 4px;
+  padding: 6px;
+}
+
+.maneuverHeader {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.maneuverName {
+  background: transparent;
+  border: none;
+  color: #e0e0e0;
+  font-family: 'Cinzel', 'Georgia', serif;
+  font-weight: bold;
+  font-size: 0.8rem;
+  flex: 1;
+  min-width: 0;
+}
+.maneuverName:focus {
+  outline: none;
+  border-bottom: 1px dashed #d4af37;
+}
+
+.maneuverDesc {
+  background: #111;
+  border: 1px solid #333;
+  color: #ccc;
+  font-family: 'Georgia', serif;
+  font-size: 0.8rem;
+  border-radius: 4px;
+  padding: 6px;
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  line-height: 1.4;
+}
+.maneuverDesc:focus {
+  outline: none;
+  border-color: #555;
+}
+
+.addManeuver {
+  background: transparent;
+  border: 1px dashed #555;
+  color: #d4af37;
+  font-family: 'Cinzel', 'Georgia', serif;
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border-radius: 4px;
+  padding: 4px 10px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.addManeuver:hover:not(:disabled) {
+  border-color: #d4af37;
+}
+.addManeuver:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (max-width: 520px) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

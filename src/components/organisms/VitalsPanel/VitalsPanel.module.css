@@ -1,0 +1,195 @@
+.panel {
+  background-color: #222;
+  border: 1px solid #444;
+  border-radius: 6px;
+  padding: 15px;
+  margin-bottom: 15px;
+}
+
+.title {
+  color: #d4af37;
+  font-size: 1rem;
+  text-transform: uppercase;
+  border-bottom: 1px solid #444;
+  padding-bottom: 5px;
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+.resources {
+  margin-bottom: 15px;
+}
+
+.derivedStats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  border-top: 1px dashed #444;
+  padding-top: 10px;
+}
+
+.statBox {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background-color: #1a1a1a;
+  padding: 8px 10px;
+  border-radius: 4px;
+  border: 1px solid #333;
+}
+
+.statBoxWide {
+  grid-column: 1 / -1;
+}
+
+.statBox label {
+  margin-bottom: 0;
+}
+
+.statValue {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #fff;
+}
+
+.checks {
+  display: flex;
+  gap: 6px;
+}
+
+.check {
+  appearance: none;
+  -webkit-appearance: none;
+  display: grid;
+  place-content: center;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  background-color: #1a1a1a;
+  border: 2px solid #444;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+
+.check::before {
+  content: '☠';
+  font-size: 1rem;
+  line-height: 1;
+  color: #ff4d4d;
+  transform: scale(0);
+  transition: transform 0.15s ease-in-out;
+}
+
+.check:hover {
+  border-color: #d4af37;
+}
+
+.check:focus-visible {
+  outline: none;
+  border-color: #d4af37;
+  box-shadow: 0 0 6px rgba(212, 175, 55, 0.5);
+}
+
+.check:checked {
+  background-color: #3a0a0a;
+  border-color: #8b0000;
+  box-shadow: 0 0 8px rgba(139, 0, 0, 0.6);
+}
+
+.check:checked::before {
+  transform: scale(1);
+}
+
+.defenseBonuses {
+  display: flex;
+  gap: 6px;
+}
+
+.bonusField {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.bonusLabel {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  color: #888;
+  text-transform: uppercase;
+}
+
+.bonusInput {
+  width: 44px;
+  padding: 2px 4px;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.lifeGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.lifeBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background-color: #1a1a1a;
+  padding: 8px 4px;
+  border-radius: 4px;
+  border: 1px solid #333;
+  border-top: 3px solid #333;
+  min-width: 0;
+}
+
+.lifeBox label {
+  margin-bottom: 0;
+  font-size: 0.65rem;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+
+.lifeInputs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #888;
+}
+
+.lifeInput {
+  width: 100%;
+  max-width: 56px;
+  padding: 2px 4px;
+  text-align: center;
+  font-size: 1rem;
+}
+
+.miniBar {
+  width: 100%;
+  height: 4px;
+  background-color: #333;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.miniFill {
+  height: 100%;
+  transition: width 0.2s;
+}
+
+@media (max-width: 480px) {
+  .lifeGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .derivedStats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

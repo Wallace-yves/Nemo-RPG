@@ -1,0 +1,24 @@
+.container {
+  margin-bottom: 12px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 4px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #888;
+}
+
+.numInput {
+  width: 45px;
+  padding: 2px 4px;
+  text-align: center;
+  font-size: 0.8rem;
+}

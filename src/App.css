@@ -1,0 +1,10 @@
+.app-container {
+  min-height: 100vh;
+  background-color: #0d0d0d;
+  background-image: 
+    radial-gradient(circle at 50% 0%, #1a1a1a 0%, #0d0d0d 70%);
+  padding: 20px 10px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}

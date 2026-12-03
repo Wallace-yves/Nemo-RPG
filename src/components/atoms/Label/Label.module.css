@@ -1,0 +1,9 @@
+.label {
+  font-family: 'Cinzel', 'Georgia', serif;
+  font-size: 0.875rem;
+  color: #d4af37; /* Dourado */
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+  display: block;
+}
