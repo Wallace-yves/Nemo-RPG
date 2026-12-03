@@ -25,7 +25,7 @@ export function MultiSkill({ name, entries = [], onAdd, onChange, onRemove }) {
             className={styles.specialty}
             value={entry.specialty}
             onChange={(e) => onChange(entry.id, 'specialty', e.target.value)}
-            placeholder="Especifique... (ex: Adagas)"
+            placeholder="Especifique..."
           />
           <select
             className={styles.rankSelect}
