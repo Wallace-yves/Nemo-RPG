@@ -13,7 +13,6 @@ const LIFE_STATS = [
   { key: "vidaExtra", label: "Vida Extra", color: "#ffd700" },
 ];
 
-
 export function VitalsPanel() {
   const { character, updateVital } = useCharacter();
   const { vitals, attributes } = character;
@@ -24,6 +23,13 @@ export function VitalsPanel() {
     (vitals.defesaVest || 0) +
     (vitals.defesaAcc || 0) +
     (vitals.defesaEx || 0);
+
+  const presenca =
+    attributes.carisma * 2 + attributes.espirito + (vitals.presencaMod || 0);
+
+  const alcanceCurto = Math.ceil(presenca / 2);
+  const alcanceMedio = presenca;
+  const alcanceLongo = presenca * 2;
 
   const velocidade = 5 + attributes.agilidade;
 
@@ -38,7 +44,7 @@ export function VitalsPanel() {
     <div className={styles.panel}>
       <h2 className={styles.title}>Estatísticas Vitais</h2>
 
-            <div className={styles.lifeGrid}>
+      <div className={styles.lifeGrid}>
         {LIFE_STATS.map(({ key, label, color }) => (
           <div
             key={key}
@@ -46,12 +52,61 @@ export function VitalsPanel() {
             style={{ borderTopColor: color }}
           >
             <Label>{label}</Label>
-            <Input
-              type="number"
-              className={styles.lifeInput}
-              value={vitals[`${key}Max`]}
-              onChange={(e) => updateVital(`${key}Max`, e.target.value)}
-            />
+            {key === "vitalidade" || key === "resistencia" ? (
+              <div className={styles.lifeInputs}>
+                <Input
+                  type="text"
+                  inputMode="numeric"
+                  className={styles.lifeInput}
+                  value={vitals[`${key}Current`]}
+                  onChange={(e) => {
+                    const valor = e.target.value;
+
+                    if (/^\d*$/.test(valor)) {
+                      const numero = valor === "" ? 0 : Number(valor);
+                      const maximo = Number(vitals[`${key}Max`]) || 0;
+
+                      if (numero <= maximo) {
+                        updateVital(`${key}Current`, numero);
+                      }
+                    }
+                  }}
+                />
+
+                <span>/</span>
+
+                <Input
+                  type="text"
+                  inputMode="numeric"
+                  className={styles.lifeInput}
+                  value={vitals[`${key}Max`]}
+                  onChange={(e) => {
+                    const valor = e.target.value;
+
+                    if (/^\d*$/.test(valor)) {
+                      updateVital(
+                        `${key}Max`,
+                        valor === "" ? 0 : Number(valor),
+                      );
+                    }
+                  }}
+                />
+              </div>
+            ) : (
+              <Input
+                type="text"
+                inputMode="numeric"
+                className={styles.lifeInput}
+                value={vitals[`${key}Max`]}
+                onChange={(e) => {
+                  const valor = e.target.value;
+
+                  if (/^\d*$/.test(valor)) {
+                    updateVital(`${key}Max`, valor === "" ? 0 : Number(valor));
+                  }
+                }}
+              />
+            )}
           </div>
         ))}
       </div>
@@ -108,6 +163,43 @@ export function VitalsPanel() {
                 value={vitals.defesaEx || 0}
                 onChange={(e) => updateVital("defesaEx", e.target.value)}
               />
+            </div>
+          </div>
+        </div>
+        <div className={`${styles.statBox} ${styles.statBoxWide}`}>
+          <Label>Presença</Label>
+
+          <span className={styles.statValue}>{presenca}</span>
+
+          <div className={styles.bonusField}>
+            <span className={styles.bonusLabel}>Mod.</span>
+            <Input
+              type="text"
+              inputMode="numeric"
+              className={styles.bonusInput}
+              value={vitals.presencaMod ?? 0}
+              onChange={(e) => {
+                const valor = e.target.value;
+
+                if (/^\d*$/.test(valor)) {
+                  updateVital("presencaMod", valor === "" ? 0 : Number(valor));
+                }
+              }}
+            />
+          </div>
+
+          <div className={styles.presenceRanges}>
+            <div>
+              <span>Curto</span>
+              <strong>{alcanceCurto}</strong>
+            </div>
+            <div>
+              <span>Médio</span>
+              <strong>{alcanceMedio}</strong>
+            </div>
+            <div>
+              <span>Longo</span>
+              <strong>{alcanceLongo}</strong>
             </div>
           </div>
         </div>

@@ -96,11 +96,17 @@ export function CharacterSheetTemplate() {
           <label className={styles.stat}>
             <span className={styles.fieldLabel}>Nível</span>
             <input
-              type="number"
-              min="1"
+              type="text"
+              inputMode="numeric"
               className={styles.statInput}
               value={character.level}
-              onChange={(e) => updateHeader("level", Number(e.target.value))}
+              onChange={(e) => {
+                const valor = e.target.value;
+
+                if (/^\d{0,2}$/.test(valor) && Number(valor) <= 50) {
+                  updateHeader("level", valor === '' ? 0 : Number(valor));
+                }
+              }}
               onBlur={() => {
                 if (character.level < 1) updateHeader("level", 1);
               }}
@@ -110,10 +116,17 @@ export function CharacterSheetTemplate() {
           <label className={styles.stat}>
             <span className={styles.fieldLabel}>Glória</span>
             <input
-              type="number"
+              type="text"
+              inputMode="numeric"
               className={styles.statInput}
               value={character.glory}
-              onChange={(e) => updateHeader("glory", Number(e.target.value))}
+              onChange={(e) => {
+                const valor = e.target.value;
+
+                if (/^\d{0,4}$/.test(valor) && Number(valor) <= 9999) {
+                  updateHeader("glory", valor === '' ? 0 : Number(valor));
+                }
+              }}
             />
           </label>
         </div>

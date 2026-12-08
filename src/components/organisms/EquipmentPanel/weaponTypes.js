@@ -11,7 +11,7 @@ const WEAPON_KEYWORDS = {
   maca: ['maca', 'clava', 'mangual', 'porrete'],
   lanca: ['lanca', 'pique', 'tridente', 'azagaia'],
   arco: ['arco'],
-  besta: ['besta', 'balestra'],
+  besta: ['besta', 'balestra', 'cruzarco'],
   cajado: ['cajado', 'bastao', 'varinha', 'cetro', 'baculo'],
   foice: ['foice', 'gadanha', 'segadeira'],
   escudo: ['escudo', 'broquel', 'egide', 'rodela', 'targe'],

@@ -17,7 +17,7 @@ export function WeaponGraphic({ type }) {
       );
     case 'adaga':
       return (
-        <g transform="rotate(40)">
+        <g transform="rotate(120)">
           <path d="M-2.7,-10 L-2.2,-28 L0,-36 L2.2,-28 L2.7,-10 Z" fill="#dfe3e8" stroke="#5c6168" strokeWidth="0.6" strokeLinejoin="round" />
           <path d="M0,-10 L0,-36 L2.2,-28 L2.7,-10 Z" fill="#9aa1a9" />
           <path d="M0,-13 L0,-28" stroke="#6b7078" strokeWidth="0.5" fill="none" />

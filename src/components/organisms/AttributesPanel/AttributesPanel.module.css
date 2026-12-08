@@ -19,7 +19,7 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 6px;
+  gap: 2px;
 }
 
 .subtitle {
@@ -120,6 +120,17 @@
 .resistanceInput:focus {
   outline: none;
   border-color: #555;
+}
+
+.bonusInput::-webkit-inner-spin-button,
+.bonusInput::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.bonusInput {
+  -moz-appearance: textfield;
+  appearance: textfield;
 }
 
 @media (max-width: 480px) {

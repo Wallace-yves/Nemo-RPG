@@ -97,6 +97,42 @@
   color: #ff6b6b;
 }
 
+.noteWrapper {
+  position: relative;
+  min-width: 0;
+  grid-area: note;
+}
+
+.noteTooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  z-index: 10;
+  width: max-content;
+  max-width: 280px;
+  padding: 10px;
+  background-color: #292929;
+  border: 1px solid #d4af37;
+  border-radius: 6px;
+  color: #eee;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .noteWrapper:hover .noteTooltip {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+
 @media (max-width: 520px) {
   .columns {
     display: none;
@@ -112,5 +148,12 @@
   .money {
     grid-template-columns: minmax(0, 1fr);
     gap: 4px;
+  }
+}
+
+@media (hover: none) {
+  .noteTooltipActive {
+    opacity: 1;
+    visibility: visible;
   }
 }

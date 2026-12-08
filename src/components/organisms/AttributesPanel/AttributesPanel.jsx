@@ -64,7 +64,8 @@ export function AttributesPanel() {
               <div className={styles.bonusRow}>
                 <span className={styles.bonusLabel}>Bônus</span>
                 <Input
-                  type="number"
+                  type="text"
+                  inputMode="numeric"
                   className={styles.bonusInput}
                   value={bonus}
                   onChange={(e) => updateSave(save.key, e.target.value)}

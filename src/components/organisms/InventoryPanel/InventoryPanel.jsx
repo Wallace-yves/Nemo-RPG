@@ -1,11 +1,13 @@
 import { Button } from '../../atoms/Button/Button';
 import { useCharacter } from '../../../contexts/CharacterContext';
+import { useState } from 'react';
 import styles from './InventoryPanel.module.css';
 
 export function InventoryPanel() {
   const { character, updateHeader, addItem, updateItem, removeItem } =
     useCharacter();
   const items = character.inventory || [];
+  const [activeNote, setActiveNote] = useState(null);
 
   return (
     <div className={styles.panel}>
@@ -48,12 +50,27 @@ export function InventoryPanel() {
                 updateItem(item.id, 'quantity', Number(e.target.value))
               }
             />
-            <input
-              className={`${styles.input} ${styles.note}`}
-              value={item.note}
-              onChange={(e) => updateItem(item.id, 'note', e.target.value)}
-              placeholder="Observação"
-            />
+           <div className={styles.noteWrapper}>
+              <input
+                className={`${styles.input} ${styles.note}`}
+                value={item.note}
+                onChange={(e) => updateItem(item.id, 'note', e.target.value)}
+                placeholder="Observação"
+                onClick={() =>
+                  setActiveNote(activeNote === item.id ? null : item.id)
+                }
+              />
+
+              {item.note && (
+                <div
+                  className={`${styles.noteTooltip} ${
+                    activeNote === item.id ? styles.noteTooltipActive : ''
+                  }`}
+                >
+                  {item.note}
+                </div>
+              )}
+            </div>
             <button
               type="button"
               className={`${styles.removeBtn} ${styles.remove}`}

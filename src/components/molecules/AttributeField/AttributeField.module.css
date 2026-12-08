@@ -1,3 +1,4 @@
+
 .container {
   display: flex;
   flex-direction: column;
@@ -16,16 +17,56 @@
   text-align: center;
 }
 
+
+
 .inputGroup {
   display: flex;
   align-items: center;
+  justify-content: center;
+  gap: 2px;
   margin-top: 6px;
+  width: 100%;
+}
+
+.button {
+  background-color: #333;
+  border: 1px solid #555;
+  color: #d4af37;
+  border-radius: 4px;
+  width: 14px;
+  height: 18px;
+  padding: 0;
+  cursor: pointer;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .inputAttr {
-  width: 100%;
-  max-width: 48px;
+  width: 38px;
+  min-width: 0;
+  max-width: 38px;
+  box-sizing: border-box;
   text-align: center;
-  padding: 4px;
-  font-size: 1.2rem;
+  padding: 4px 0;
+  font-size: 0.95rem;
+  color: #e0e0e0;
+  flex-shrink: 1;
 }
+
+
+
+.inputAttr::-webkit-inner-spin-button,
+.inputAttr::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.inputAttr {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+
