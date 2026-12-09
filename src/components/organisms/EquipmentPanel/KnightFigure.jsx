@@ -1,5 +1,5 @@
-import { WeaponGraphic } from './WeaponGraphic';
-import { isTwoHanded } from './weaponTypes';
+import { WeaponGraphic } from "./WeaponGraphic";
+import { isTwoHanded } from "./weaponTypes";
 
 // Um lado do cavaleiro (o outro lado é este mesmo, espelhado).
 // Com arma de duas mãos, o antebraço caído sai e entra a pose em PosedArm.
@@ -8,23 +8,31 @@ function Side({ showForearm }) {
   return (
     <g stroke="#8a8a8a" strokeWidth="0.8" strokeLinejoin="round">
       {/* Braço superior */}
-      <path d="M23,69 L36,65 L35,87 L22,87 Z" fill="url(#nemoMetalDark)"/>
-      <circle cx="28.5" cy="89" r="5" fill="url(#nemoMetal)"/>
+      <path d="M23,69 L36,65 L35,87 L22,87 Z" fill="url(#nemoMetalDark)" />
+      <circle cx="28.5" cy="89" r="5" fill="url(#nemoMetal)" />
 
       {/* Antebraço */}
       {showForearm && (
         <>
-          <path d="M22,94 L35,94 L33,119 L23,119 Z" fill="url(#nemoMetalDark)"/>
-          <path d="M22,119 L33,119 L35,132 L21,132 Z" fill="url(#nemoMetal)"/>
+          <path
+            d="M22,94 L35,94 L33,119 L23,119 Z"
+            fill="url(#nemoMetalDark)"
+          />
+          <path d="M22,119 L33,119 L35,132 L21,132 Z" fill="url(#nemoMetal)" />
         </>
       )}
 
       {/* Cotovelo e braço interno */}
-      <path d="M35,99 L50,99 L49,118 L31,113 Z" fill="url(#nemoMetal)"/>
-      <path d="M35,131 L48,131 L47,171 L36,171 Z" fill="url(#nemoMetalDark)"/>
-      <path d="M41,133 L41.5,168" stroke="#9a9a9a" strokeWidth="0.6" fill="none"/>
-      <circle cx="41" cy="125" r="5.5" fill="url(#nemoMetal)"/>
-      <path d="M33,171 L47,171 L49,183 L29,183 Z" fill="url(#nemoMetal)"/>
+      <path d="M35,99 L50,99 L49,118 L31,113 Z" fill="url(#nemoMetal)" />
+      <path d="M35,131 L48,131 L47,171 L36,171 Z" fill="url(#nemoMetalDark)" />
+      <path
+        d="M41,133 L41.5,168"
+        stroke="#9a9a9a"
+        strokeWidth="0.6"
+        fill="none"
+      />
+      <circle cx="41" cy="125" r="5.5" fill="url(#nemoMetal)" />
+      <path d="M33,171 L47,171 L49,183 L29,183 Z" fill="url(#nemoMetal)" />
 
       {/* Ombreira original — mesmo tamanho e formato */}
       <path
@@ -60,19 +68,38 @@ function Side({ showForearm }) {
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <circle cx="22.5" cy="54" r="1" fill="#f5d76e"/>
+      <circle cx="22.5" cy="54" r="1" fill="#f5d76e" />
     </g>
   );
 }
-
 
 // Antebraço e mão segurando a arma de duas mãos (um lado; o outro é espelhado).
 function PosedArm() {
   return (
     <>
-      <path d="M25.14,94.7 L31.86,87.3 L48.36,102.3 L41.64,109.7 Z" fill="url(#nemoMetalDark)" stroke="#8a8a8a" strokeWidth="0.8" strokeLinejoin="round"/>
-      <rect x="39.5" y="99.5" width="11" height="13" rx="3" fill="url(#nemoMetal)" stroke="#8a8a8a" strokeWidth="0.8"/>
-      <path d="M40.5,103.5 L49.5,103.5 M40.5,106.5 L49.5,106.5 M40.5,109.5 L49.5,109.5" stroke="#9a9a9a" strokeWidth="0.5" fill="none"/>
+      <path
+        d="M25.14,94.7 L31.86,87.3 L48.36,102.3 L41.64,109.7 Z"
+        fill="url(#nemoMetalDark)"
+        stroke="#8a8a8a"
+        strokeWidth="0.8"
+        strokeLinejoin="round"
+      />
+      <rect
+        x="39.5"
+        y="99.5"
+        width="11"
+        height="13"
+        rx="3"
+        fill="url(#nemoMetal)"
+        stroke="#8a8a8a"
+        strokeWidth="0.8"
+      />
+      <path
+        d="M40.5,103.5 L49.5,103.5 M40.5,106.5 L49.5,106.5 M40.5,109.5 L49.5,109.5"
+        stroke="#9a9a9a"
+        strokeWidth="0.5"
+        fill="none"
+      />
     </>
   );
 }
@@ -90,14 +117,14 @@ export function KnightFigure({ weapon1, weapon2, className }) {
     <svg viewBox="0 -8 100 200" className={className}>
       <defs>
         <linearGradient id="nemoMetal" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#2e2e2e"/>
-          <stop offset="0.45" stopColor="#6e6e6e"/>
-          <stop offset="1" stopColor="#363636"/>
+          <stop offset="0" stopColor="#2e2e2e" />
+          <stop offset="0.45" stopColor="#6e6e6e" />
+          <stop offset="1" stopColor="#363636" />
         </linearGradient>
         <linearGradient id="nemoMetalDark" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#1c1c1c"/>
-          <stop offset="0.5" stopColor="#444"/>
-          <stop offset="1" stopColor="#222"/>
+          <stop offset="0" stopColor="#1c1c1c" />
+          <stop offset="0.5" stopColor="#444" />
+          <stop offset="1" stopColor="#222" />
         </linearGradient>
       </defs>
 
@@ -110,8 +137,6 @@ export function KnightFigure({ weapon1, weapon2, className }) {
         <Side showForearm={!twoHanded} />
       </g>
 
-      
-      
       {/* Peitoral ornamentado */}
       <path
         d="M35,52 Q42,49 50,53 Q58,49 65,52
@@ -186,8 +211,8 @@ export function KnightFigure({ weapon1, weapon2, className }) {
         strokeWidth="0.8"
         fill="none"
       />
-      <circle cx="39" cy="58" r="1" fill="#d4af37"/>
-      <circle cx="61" cy="58" r="1" fill="#d4af37"/>
+      <circle cx="39" cy="58" r="1" fill="#d4af37" />
+      <circle cx="61" cy="58" r="1" fill="#d4af37" />
 
       {/* Cintura ornamentada */}
       <path
@@ -212,8 +237,6 @@ export function KnightFigure({ weapon1, weapon2, className }) {
         strokeWidth="0.8"
       />
 
-
-      
       {/* Elmo reforçado */}
       <path
         d="M35,36 Q32,12 50,10 Q68,12 65,36
@@ -266,20 +289,26 @@ export function KnightFigure({ weapon1, weapon2, className }) {
         strokeWidth="1.2"
         fill="none"
       />
-      <path
-        d="M39,34 L61,34"
-        stroke="#d4af37"
-        strokeWidth="0.6"
-        fill="none"
-      />
+      <path d="M39,34 L61,34" stroke="#d4af37" strokeWidth="0.6" fill="none" />
 
       {/* Respiradouros */}
       <circle cx="44" cy="40" r="0.9" fill="#111" />
       <circle cx="50" cy="41" r="0.9" fill="#111" />
       <circle cx="56" cy="40" r="0.9" fill="#111" />
 
-      <path d="M41,17 C38,6 44,-3 50,-6 C56,-3 62,6 59,17 C55,12 45,12 41,17 Z" fill="#8b0000" stroke="#5a0000" strokeWidth="0.8" strokeLinejoin="round"/>
-      <path d="M46,13 C45,6 47,0 50,-3 M54,13 C55,6 53,0 50,-3" stroke="#c0392b" strokeWidth="0.7" fill="none"/>
+      <path
+        d="M41,17 C38,6 44,-3 50,-6 C56,-3 62,6 59,17 C55,12 45,12 41,17 Z"
+        fill="#8b0000"
+        stroke="#5a0000"
+        strokeWidth="0.8"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M46,13 C45,6 47,0 50,-3 M54,13 C55,6 53,0 50,-3"
+        stroke="#c0392b"
+        strokeWidth="0.7"
+        fill="none"
+      />
 
       {twoHanded ? (
         <>
@@ -293,20 +322,20 @@ export function KnightFigure({ weapon1, weapon2, className }) {
           </g>
         </>
       ) : (
-      <>
-        {/* Arma 1 = mão esquerda da tela, Arma 2 = direita */}
-        {weapon1 && (
-          <g transform="translate(24 126) scale(-1 1)">
-            <WeaponGraphic type={weapon1} />
-          </g>
-        )}
-        {weapon2 && (
-          <g transform="translate(76 126)">
-            <WeaponGraphic type={weapon2} />
-          </g>
-        )}
-      </>
-    )}
+        <>
+          {/* Arma 1 = mão esquerda da tela, Arma 2 = direita */}
+          {weapon1 && (
+            <g transform="translate(24 126) scale(-1 1)">
+              <WeaponGraphic type={weapon1} />
+            </g>
+          )}
+          {weapon2 && (
+            <g transform="translate(76 126)">
+              <WeaponGraphic type={weapon2} />
+            </g>
+          )}
+        </>
+      )}
     </svg>
   );
 }
