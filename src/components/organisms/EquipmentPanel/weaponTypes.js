@@ -15,7 +15,11 @@ const WEAPON_KEYWORDS = {
   besta: ['besta', 'balestra', 'cruzarco'],
   cajado: ['cajado', 'bastao', 'varinha', 'cetro', 'baculo'],
   foice: ['foice', 'gadanha', 'segadeira'],
-  escudo: ['escudo', 'broquel', 'egide', 'rodela', 'targe'],
+  broquel: ['broquel', 'escudinho', 'escudo pequeno'],
+  escudo_torre: ['escudo torre', 'escudo grande', 'escudo alto'],
+  escudo_redondo: ['escudo redondo', 'escudo circular', 'escudo bola'],
+  escudo_pipa: ['escudo pipa', 'escudo kite', 'escudo triangular', 'kite'],
+  escudo: ['escudo', 'egide', 'rodela', 'targe'],
 };
 
 // Armas que ocupam as duas mãos.

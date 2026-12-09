@@ -244,6 +244,53 @@ export function WeaponGraphic({ type }) {
           <circle cx="0" cy="-14" r="3.2" fill="#d4af37" stroke="#8b7355" strokeWidth="0.4" />
         </g>
       );
+
+    
+    case 'escudo_redondo':
+      return (
+        <g>
+          <circle cx="0" cy="-12" r="15" fill="#704522" stroke="#3a2412" strokeWidth="1.2" />
+          <circle cx="0" cy="-12" r="12.8" fill="#9b693b" stroke="#d4af37" strokeWidth="1" />
+          <path d="M-7,-23 L-7,-1 M0,-24 L0,0 M7,-23 L7,-1" stroke="#5a351c" strokeWidth="1" opacity="0.8" />
+          <circle cx="0" cy="-12" r="4.5" fill="#9aa1a9" stroke="#5c6168" strokeWidth="0.8" />
+          <circle cx="0" cy="-12" r="2" fill="#d4af37" stroke="#8b7355" strokeWidth="0.5" />
+          <circle cx="0" cy="-12" r="13.8" fill="none" stroke="#d4af37" strokeWidth="0.6" />
+        </g>
+      );
+
+    case 'escudo_pipa':
+      return (
+        <g>
+          <path d="M-13,-29 L13,-29 L12,0 Q8,8 0,13 Q-8,8 -12,0 Z" fill="#704522" stroke="#3a2412" strokeWidth="1" strokeLinejoin="round" />
+          <path d="M-11,-27 L11,-27 L10,-1 Q7,6 0,10 Q-7,6 -10,-1 Z" fill="#9aa1a9" stroke="#d4af37" strokeWidth="1" strokeLinejoin="round" />
+          <path d="M0,-25 L0,8 M-9,-15 L9,-15" stroke="#5c6168" strokeWidth="1" />
+          <path d="M0,-23 L7,-15 L0,-7 L-7,-15 Z" fill="#8b0000" stroke="#d4af37" strokeWidth="0.7" />
+        </g>
+      );
+
+    case 'escudo_torre':
+      return (
+        <g transform="scale(1.8)">
+          <path d="M-13,-30 Q-13,-32 -10,-32 L10,-32 Q13,-32 13,-30 L13,5 Q0,12 -13,5 Z" fill="#704522" stroke="#3a2412" strokeWidth="1" strokeLinejoin="round" />
+          <path d="M-10,-29 L10,-29 L10,3 Q0,9 -10,3 Z" fill="#9aa1a9" stroke="#d4af37" strokeWidth="1" />
+          <path d="M-6,-27 L-6,5 M6,-27 L6,5" stroke="#5c6168" strokeWidth="0.8" />
+          <path d="M0,-25 L7,-17 L0,-9 L-7,-17 Z" fill="#8b0000" stroke="#d4af37" strokeWidth="0.8" />
+          <circle cx="0" cy="-17" r="2" fill="#d4af37" />
+        </g>
+      );
+
+    case 'broquel':
+      return (
+        <g transform="scale(1.4)">
+          <circle cx="0" cy="-12" r="10" fill="#704522" stroke="#3a2412" strokeWidth="1" />
+          <circle cx="0" cy="-12" r="8.2" fill="#9aa1a9" stroke="#d4af37" strokeWidth="1" />
+          <circle cx="0" cy="-12" r="4.5" fill="#6b7078" stroke="#5c6168" strokeWidth="0.8" />
+          <circle cx="0" cy="-12" r="2" fill="#d4af37" />
+          <path d="M0,-20 L0,-4 M-8,-12 L8,-12" stroke="#dfe3e8" strokeWidth="0.6" opacity="0.7" />
+        </g>
+      );
+
+
     default:
       return null;
   }
