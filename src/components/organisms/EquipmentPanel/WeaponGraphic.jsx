@@ -15,6 +15,22 @@ export function WeaponGraphic({ type }) {
           <circle cx="0" cy="4.8" r="1" fill="#8b0000" />
         </g>
       );
+    case 'rapieira':
+      return (
+        <g transform="rotate(25)">
+          <path
+            d="M-1.5,-13 L-1.1,-78 L0,-91 L1.1,-78 L1.5,-13 Z" fill="#dfe3e8" stroke="#5c6168" strokeWidth="0.5" strokeLinejoin="round"/>
+          <path d="M0,-13 L0,-91 L1.1,-78 L1.5,-13 Z" fill="#9aa1a9" />
+          <path d="M-0.5,-18 L-0.4,-79" stroke="#ffffff" strokeWidth="0.5" opacity="0.8" />
+          <path d="M-12,-13 Q-15,-8 -12,-3 Q-8,2 -2,0 L-2,-5 Q-8,-4 -9,-9 L-3,-12 Z" fill="none" stroke="#d4af37" strokeWidth="2" strokeLinecap="round"/>
+          <path d="M12,-13 Q15,-8 12,-3 Q8,2 2,0 L2,-5 Q8,-4 9,-9 L3,-12 Z" fill="none" stroke="#d4af37" strokeWidth="2" strokeLinecap="round"/>
+          <path d="M-12,-13 Q0,-17 12,-13" fill="none" stroke="#8b7355" strokeWidth="1.2" />
+          <rect x="-1.8" y="-10" width="3.6" height="13" rx="1" fill="#4a3322" stroke="#2a1a10" strokeWidth="0.4" />
+          <path d="M-1.8,-7 L1.8,-5 M-1.8,-3 L1.8,-1 M-1.8,1 L1.8,3" stroke="#8a6a4a" strokeWidth="0.5" />
+          <circle cx="0" cy="6" r="2.8" fill="#d4af37" stroke="#8b7355" strokeWidth="0.5" />
+          <circle cx="0" cy="6" r="1" fill="#8b0000" />
+        </g>
+      );
     case 'adaga':
       return (
         <g transform="rotate(120)">
@@ -58,7 +74,7 @@ export function WeaponGraphic({ type }) {
           <path d="M-2.1,-5.5 L2.1,-3.7 M-2.1,-2.5 L2.1,-0.7 M-2.1,0.5 L2.1,2.3" stroke="#8a6a4a" strokeWidth="0.5" fill="none" />
         </g>
       );
-    case 'maca':
+      case 'maca':
       return (
         <g transform="rotate(22)">
           <rect x="-1.6" y="-46" width="3.2" height="62" rx="1.2" fill="#8a5a2b" stroke="#3a2412" strokeWidth="0.5" />
@@ -156,7 +172,7 @@ export function WeaponGraphic({ type }) {
       );
       case 'montante':
       return (
-        <g transform="rotate(18)">
+        <g transform="rotate(180)">
           <path d="M-4,-12 L-3.4,-82 L0,-93 L3.4,-82 L4,-12 Z" fill="#dfe3e8" stroke="#5c6168" strokeWidth="0.6" strokeLinejoin="round" />
           <path d="M0,-12 L0,-93 L3.4,-82 L4,-12 Z" fill="#9aa1a9" />
           <path d="M0,-18 L0,-80" stroke="#6b7078" strokeWidth="0.8" fill="none" />
